@@ -138,10 +138,10 @@ to specify where ``pyproject.toml`` or ``setup.py`` is located.
 Archives in Version Control
 ---------------------------
 
-A top-level ``file`` field MAY be present for VCS repositories, containing the
+A top-level ``path`` field MAY be present for VCS repositories, containing the
 location of an archive relative to the root of a VCS repository. The filename
 of the path must be a valid archive name. This key is mutually exclusive
-with ``subdirectory``. Note that ``file`` has no PEP 508 equivalent.
+with ``subdirectory``. Note that ``path`` has no PEP 508 equivalent.
 
 .. _direct-url-data-structure-registered-vcs:
 
