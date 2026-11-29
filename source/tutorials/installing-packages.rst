@@ -83,10 +83,10 @@ please install the latest 3.x version from `python.org`_ or refer to the
 .. Note:: Due to the way most Linux distributions are handling the Python 3
    migration, Linux users using the system Python without creating a virtual
    environment first should replace the ``python`` command in this tutorial
-   with ``python3`` and the ``python -m pip`` command with ``python3 -m pip --user``. Do *not*
-   run any of the commands in this tutorial with ``sudo``: if you get a
-   permissions error, come back to the section on creating virtual environments,
-   set one up, and then continue with the tutorial as written.
+   with ``python3``. Do *not* run any of the commands in this tutorial with
+   ``sudo``: if you get a permissions error, come back to the section on
+   creating virtual environments, set one up, and then continue with the
+   tutorial as written.
 
 .. _getting started tutorial: https://opentechschool.github.io/python-beginners/en/getting_started.html#what-is-python-exactly
 .. _python.org: https://www.python.org
@@ -403,8 +403,6 @@ Upgrade an already installed ``SomeProject`` to the latest from PyPI:
     .. code-block:: bat
 
         py -m pip install --upgrade SomeProject
-
-.. _`Installing to the User Site`:
 
 Requirements files
 ==================
