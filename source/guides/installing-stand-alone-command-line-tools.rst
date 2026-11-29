@@ -20,31 +20,9 @@ that is on your ``$PATH``. This allows each package to be upgraded or
 uninstalled without causing conflicts with other packages, and allows you to
 safely run the applications from anywhere.
 
-.. note:: pipx only works with Python 3.6+.
-
-pipx is installed with pip:
-
-.. tab:: Unix/macOS
-
-  .. code-block:: bash
-
-      python3 -m pip install --user pipx
-      python3 -m pipx ensurepath
-
-.. tab:: Windows
-
-  .. code-block:: bat
-
-      py -m pip install --user pipx
-      py -m pipx ensurepath
-
-.. note::
-
-   ``ensurepath`` ensures that the application directory is on your ``$PATH``.
-   You may need to restart your terminal for this update to take effect.
-
-Now you can install packages with ``pipx install`` and run the package's
-applications(s) from anywhere.
+After `installing pipx <https://pipx.pypa.io/stable/how-to/install-pipx.html>`_
+itself, you can then install packages with ``pipx install`` and run the
+package's applications from anywhere:
 
 .. code-block:: console
 
