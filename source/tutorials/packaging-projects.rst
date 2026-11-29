@@ -51,8 +51,11 @@ Create the following file structure locally:
             ├── __init__.py
             └── example.py
 
-The directory containing the Python files should match the project name. This
-simplifies the configuration and is more obvious to users who install the package.
+The directory containing the Python files should match the project name, with
+any hyphens replaced by underscores. This simplifies the configuration and is
+more obvious to users who install the package. See
+:doc:`/discussions/distribution-package-vs-import-package` for an explanation
+of the different naming rules.
 
 Creating the file :file:`__init__.py` is recommended because the existence of an
 :file:`__init__.py` file allows users to import the directory as a regular package,
@@ -136,38 +139,7 @@ The :file:`pyproject.toml` tells :term:`build frontend <Build Frontend>` tools l
 examples for common build backends, but check your backend's own documentation
 for more details.
 
-.. tab:: Hatchling
-
-    .. code-block:: toml
-
-        [build-system]
-        requires = ["hatchling"]
-        build-backend = "hatchling.build"
-
-.. tab:: setuptools
-
-    .. code-block:: toml
-
-        [build-system]
-        requires = ["setuptools>=61.0"]
-        build-backend = "setuptools.build_meta"
-
-.. tab:: Flit
-
-    .. code-block:: toml
-
-        [build-system]
-        requires = ["flit_core>=3.4"]
-        build-backend = "flit_core.buildapi"
-
-.. tab:: PDM
-
-    .. code-block:: toml
-
-        [build-system]
-        requires = ["pdm-backend"]
-        build-backend = "pdm.backend"
-
+.. include:: ../shared/build-backend-tabs.rst
 
 The ``requires`` key is a list of packages that are needed to build your package.
 The :term:`frontend <Build Frontend>` should install them automatically when building your package.
@@ -175,6 +147,8 @@ Frontends usually run builds in isolated environments, so omitting dependencies
 here may cause build-time errors.
 This should always include your backend's package, and might have other build-time
 dependencies.
+The minimum version specified in the above code block is the one that introduced support
+for :ref:`the new license metadata <license-and-license-files>`.
 
 The ``build-backend`` key is the name of the Python object that frontends will use
 to perform the build.
@@ -200,52 +174,27 @@ to include your username; this ensures that you have a unique
 package name that doesn't conflict with packages uploaded by other people
 following this tutorial.
 
-.. tab:: hatchling/pdm
+.. code-block:: toml
 
-  .. code-block:: toml
+    [project]
+    name = "example_package_YOUR_USERNAME_HERE"
+    version = "0.0.1"
+    authors = [
+      { name="Example Author", email="author@example.com" },
+    ]
+    description = "A small example package"
+    readme = "README.md"
+    requires-python = ">=3.9"
+    classifiers = [
+        "Programming Language :: Python :: 3",
+        "Operating System :: OS Independent",
+    ]
+    license = "MIT"
+    license-files = ["LICEN[CS]E*"]
 
-      [project]
-      name = "example_package_YOUR_USERNAME_HERE"
-      version = "0.0.1"
-      authors = [
-        { name="Example Author", email="author@example.com" },
-      ]
-      description = "A small example package"
-      readme = "README.md"
-      requires-python = ">=3.8"
-      classifiers = [
-          "Programming Language :: Python :: 3",
-          "Operating System :: OS Independent",
-      ]
-      license = "MIT"
-      license-files = ["LICEN[CS]E*"]
-
-      [project.urls]
-      Homepage = "https://github.com/pypa/sampleproject"
-      Issues = "https://github.com/pypa/sampleproject/issues"
-
-.. tab:: setuptools/flit
-
-  .. code-block:: toml
-
-      [project]
-      name = "example_package_YOUR_USERNAME_HERE"
-      version = "0.0.1"
-      authors = [
-        { name="Example Author", email="author@example.com" },
-      ]
-      description = "A small example package"
-      readme = "README.md"
-      requires-python = ">=3.8"
-      classifiers = [
-          "Programming Language :: Python :: 3",
-          "Operating System :: OS Independent",
-          "License :: OSI Approved :: MIT License",
-      ]
-
-      [project.urls]
-      Homepage = "https://github.com/pypa/sampleproject"
-      Issues = "https://github.com/pypa/sampleproject/issues"
+    [project.urls]
+    Homepage = "https://github.com/pypa/sampleproject"
+    Issues = "https://github.com/pypa/sampleproject/issues"
 
 - ``name`` is the *distribution name* of your package. This can be any name as
   long as it only contains letters, numbers, ``.``, ``_`` , and ``-``. It also
@@ -274,10 +223,9 @@ following this tutorial.
   your package will work on. For a complete list of classifiers, see
   https://pypi.org/classifiers/.
 - ``license`` is the :term:`SPDX license expression <License Expression>` of
-  your package. Not supported by all the build backends yet.
+  your :term:`Distribution Archive` files.
 - ``license-files`` is the list of glob paths to the license files,
   relative to the directory where :file:`pyproject.toml` is located.
-  Not supported by all the build backends yet.
 - ``urls`` lets you list any number of extra links to show on PyPI.
   Generally this could be to the source, documentation, issue trackers, etc.
 
@@ -305,12 +253,12 @@ if you'd like.
 Creating a LICENSE
 ------------------
 
-It's important for every package uploaded to the Python Package Index to include
-a license. This tells users who install your package the terms under which they
-can use your package. For help picking a license, see
-https://choosealicense.com/. Once you have chosen a license, open
-:file:`LICENSE` and enter the license text. For example, if you had chosen the
-MIT license:
+It's important for every :term:`Distribution Archive` uploaded to the Python
+Package Index to include a license. This tells users who install your
+:term:`Distribution Archive` the terms under which they can use it. For help
+picking a license, see https://choosealicense.com/. Once you have chosen a
+license, open :file:`LICENSE` and enter the license text. For example, if you
+had chosen the MIT license:
 
 .. code-block:: text
 
@@ -424,7 +372,7 @@ https://test.pypi.org/manage/account/#api-tokens, setting the "Scope" to "Entire
 account". **Don't close the page until you have copied and saved the token — you
 won't see that token again.**
 
-.. _API token: https://test.pypi.org/help/#apitoken
+.. _API token: https://docs.pypi.org/publishing/publishing-to-pypi/#using-an-api-token
 
 Now that you are registered, you can use :ref:`twine` to upload the
 distribution packages. You'll need to install Twine:
@@ -469,6 +417,11 @@ After the command completes, you should see output similar to this:
     Uploading example_package_YOUR_USERNAME_HERE-0.0.1.tar.gz
     100% ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 kB • 00:00 • ?
 
+.. tip::
+
+   If Twine reports an invalid username or password, see PyPI's
+   `help on invalid authentication errors <https://docs.pypi.org/publishing/troubleshooting/#why-am-i-getting-an-invalid-or-non-existent-authentication-information-error-when-uploading-files>`_.
+
 Once uploaded, your package should be viewable on TestPyPI; for example:
 ``https://test.pypi.org/project/example_package_YOUR_USERNAME_HERE``.
 
@@ -511,6 +464,9 @@ something like this:
    example package doesn't have any dependencies, it's a good practice to avoid
    installing dependencies when using TestPyPI.
 
+Using your newly installed package
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
 You can test that it was installed correctly by importing the package.
 Make sure you're still in your virtual environment, then run Python:
 
@@ -546,6 +502,16 @@ PyPI, which isn't a permanent storage. The Test system occasionally deletes
 packages and accounts. It is best to use TestPyPI for testing and experiments
 like this tutorial.
 
+.. tip::
+
+   For projects published through a supported CI/CD platform, we recommend
+   :ref:`Trusted Publishing <trusted-publishing>` instead of storing a long-lived
+   API token. The linked guide shows how to set this up with GitHub Actions.
+
+.. note:: PyPI does not allow
+   :ref:`local version identifiers <local-version-identifiers>`. Use a public
+   version identifier before uploading distributions to PyPI.
+
 When you are ready to upload a real package to the Python Package Index you can
 do much the same as you did in this tutorial, but with these important
 differences:
@@ -555,10 +521,10 @@ differences:
 * Register an account on https://pypi.org - note that these are two separate
   servers and the login details from the test server are not shared with the
   main server.
-* Use ``twine upload dist/*`` to upload your package and enter your credentials
-  for the account you registered on the real PyPI.  Now that you're uploading
-  the package in production, you don't need to specify ``--repository``; the
-  package will upload to https://pypi.org/ by default.
+* For a manual upload, use ``twine upload dist/*`` to upload your package and
+  enter your credentials for the account you registered on the real PyPI. Now
+  that you're uploading the package in production, you don't need to specify
+  ``--repository``; the package will upload to https://pypi.org/ by default.
 * Install your package from the real PyPI using ``python3 -m pip install [your-package]``.
 
 At this point if you want to read more on packaging Python libraries here are

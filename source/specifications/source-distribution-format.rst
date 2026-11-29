@@ -5,7 +5,7 @@
 Source distribution format
 ==========================
 
-The current standard format of source distribution format is identified by the
+The current standard source distribution format is identified by the
 presence of a :file:`pyproject.toml` file in the distribution archive.  The layout
 of such a distribution was originally specified in :pep:`517` and is formally
 documented here.
@@ -27,7 +27,7 @@ Source trees
 
 A *source tree* is a collection of files and directories -- like a version
 control system checkout -- which contains a :file:`pyproject.toml` file that
-can be use to build a source distribution from the contained files and
+can be used to build a source distribution from the contained files and
 directories. :pep:`517` and :pep:`518` specify what is required to meet the
 definition of what :file:`pyproject.toml` must contain for something to be
 deemed a source tree.
@@ -39,7 +39,7 @@ Source distribution file name
 
 The file name of a sdist was standardised in :pep:`625`. The file name must be in
 the form ``{name}-{version}.tar.gz``, where ``{name}`` is normalised according to
-the same rules as for binary distributions (see :ref:`binary-distribution-format`),
+the same rules as for wheels (see :ref:`binary-distribution-format`),
 and ``{version}`` is the canonicalized form of the project version (see
 :ref:`version-specifiers`).
 
@@ -74,10 +74,19 @@ at their respective paths relative to the root directory of the sdist
 No other content of a sdist is required or defined. Build systems can store
 whatever information they need in the sdist to build the project.
 
-The tarball should use the modern POSIX.1-2001 pax tar format, which specifies
-UTF-8 based file names. In particular, source distribution files must be readable
+The tarball MUST use the modern POSIX.1-2001 pax tar format, which specifies
+UTF-8 based file names. In particular, source distribution files MUST be readable
 using the standard library tarfile module with the open flag 'r:gz'.
 
+The tarball MUST NOT use pax-style vendor extensions (such as ``SCHILY.xattr``
+or ``LIBARCHIVE.xattr``) for interoperability reasons.
+
+Source distributions MUST NOT use non-pax features, even if those features are
+structurally compatible with the pax standard. Installers and other consumers MAY
+warn on source distributions that are not strictly pax-conforming.
+
+Examples of non-pax features include GNU-style or legacy ("V7")-style tar members
+and sparse member encodings (e.g. ``GNU.sparse`` extensions or ``S`` typeflag members).
 
 .. _sdist-archive-features:
 

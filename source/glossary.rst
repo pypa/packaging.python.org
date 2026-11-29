@@ -14,7 +14,7 @@ Glossary
 
     Build Backend
 
-        A library that takes a source tree
+        A library that takes a :term:`source tree <Project Source Tree>`
         and builds a :term:`source distribution <Source Distribution (or "sdist")>` or
         :term:`built distribution <Built Distribution>` from it.
         The build is delegated to the backend by a
@@ -135,16 +135,17 @@ Glossary
 
         A :term:`Project` that is installed for use with
         a Python interpreter or :term:`Virtual Environment`,
-        as described in the specicifcation :ref:`recording-installed-packages`.
+        as described in the specification :ref:`recording-installed-packages`.
 
 
     Known Good Set (KGS)
 
-        A set of distributions at specified versions which are compatible with
+        A set of :term:`releases <Release>` of different
+        :term:`projects <Project>` which are known to be compatible with
         each other. Typically a test suite will be run which passes all tests
-        before a specific set of packages is declared a known good set. This
-        term is commonly used by frameworks and toolkits which are comprised of
-        multiple individual distributions.
+        before a specific set of :term:`releases <Release>` is declared a known
+        good set. This term is commonly used by frameworks and toolkits which
+        are comprised of multiple individual :term:`projects <Project>`.
 
 
     License Classifier
@@ -160,7 +161,7 @@ Glossary
 
         A string with valid SPDX license expression syntax,
         including one or more SPDX :term:`License Identifier`\(s),
-        which describes a :term:`Project`'s license(s)
+        which describes a :term:`Distribution Archive`'s license(s)
         and how they inter-relate.
         Examples:
         ``GPL-3.0-or-later``,
@@ -187,6 +188,15 @@ Glossary
         types: :term:`Pure Module`, or :term:`Extension Module`.
 
 
+    Namespace Package
+
+        A mechanism for splitting a single :term:`Import Package <Import Package>`
+        across one or more :term:`Distribution Packages <Distribution Package>`.
+
+        For guidance on creating namespace packages, see
+        :ref:`packaging-namespace-packages`.
+
+
     Package Index
 
         A repository of distributions with a web interface to automate
@@ -202,20 +212,17 @@ Glossary
 
     Project
 
-        A library, framework, script, plugin, application, or collection of data
-        or other resources, or some combination thereof that is intended to be
-        packaged into a :term:`Distribution <Distribution Package>`.
+        A named collection of software or other resources that is developed and
+        released as a unit, such as a library, application, or plugin.
 
-        Since most projects create :term:`Distributions <Distribution Package>`
-        using either :pep:`518` ``build-system``, :ref:`distutils` or
-        :ref:`setuptools`, another practical way to define projects currently
-        is something that contains a :term:`pyproject.toml`, :term:`setup.py`,
-        or :term:`setup.cfg` file at the root of the project source directory.
+        The project's files are maintained in a :term:`Project Source Tree`.
+        Each :term:`Release` is a version of the project and may comprise one or
+        more :term:`distribution packages <Distribution Package>`, such as a
+        :term:`Source Distribution (or "sdist")` and a :term:`Wheel`.
 
-        Python projects must have unique names, which are registered on
-        :term:`PyPI <Python Package Index (PyPI)>`. Each project will then
-        contain one or more :term:`Releases <Release>`, and each release may
-        comprise one or more :term:`distributions <Distribution Package>`.
+        When a project is published on a :term:`Package Index` such as
+        :term:`PyPI <Python Package Index (PyPI)>`, its name must be unique
+        within that index.
 
         Note that there is a strong convention to name a project after the name
         of the package that is imported to run that project. However, this
@@ -287,8 +294,7 @@ Glossary
         PyPA is a working group that maintains many of the relevant
         projects in Python packaging. They maintain a site at
         :doc:`pypa.io <pypa:index>`, host projects on `GitHub
-        <https://github.com/pypa>`_ and `Bitbucket
-        <https://bitbucket.org/pypa>`_, and discuss issues on the
+        <https://github.com/pypa>`_, and discuss issues on the
         `distutils-sig mailing list
         <https://mail.python.org/mailman3/lists/distutils-sig.python.org/>`_
 	and `the Python Discourse forum <https://discuss.python.org/c/packaging>`__.
