@@ -55,6 +55,8 @@ by the ``.tar.gz`` suffix and the presence of precisely *one* hyphen in the file
 Code that does this may then use the distribution name and version from the filename
 without further verification.
 
+.. _source-distribution-file-format:
+
 Source distribution file format
 ===============================
 
