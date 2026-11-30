@@ -25,7 +25,7 @@ the guide, please read the :ref:`style guide <contributing_style_guide>`.
 By contributing to the |PyPUG|, you're expected to follow the PSF's
 `Code of Conduct`__.
 
-.. __: https://github.com/pypa/.github/blob/main/CODE_OF_CONDUCT.md
+.. __: https://policies.python.org/python.org/code-of-conduct/
 
 
 Documentation types
