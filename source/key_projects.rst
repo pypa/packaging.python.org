@@ -238,8 +238,8 @@ Python Packaging User Guide
 ===========================
 
 :doc:`Docs <index>` |
-`Issues <https://github.com/pypa/packaging.python.org/issues>`__ |
-`GitHub <https://github.com/pypa/packaging.python.org>`__
+`Issues <https://github.com/python/packaging.python.org/issues>`__ |
+`GitHub <https://github.com/python/packaging.python.org>`__
 
 This guide!
 

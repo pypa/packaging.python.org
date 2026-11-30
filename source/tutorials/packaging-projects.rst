@@ -5,6 +5,10 @@ This tutorial walks you through how to package a simple Python project. It will
 show you how to add the necessary files and structure to create the package, how
 to build the package, and how to upload it to the Python Package Index (PyPI).
 
+The example is an importable Python package. To turn a Python program into an
+installed command such as ``my-tool``, see the
+:doc:`command-line tools guide </guides/creating-command-line-tools>`.
+
 .. tip::
 
    If you have trouble running the commands in this tutorial, please copy the command
@@ -507,6 +511,10 @@ like this tutorial.
    For projects published through a supported CI/CD platform, we recommend
    :ref:`Trusted Publishing <trusted-publishing>` instead of storing a long-lived
    API token. The linked guide shows how to set this up with GitHub Actions.
+
+.. note:: PyPI does not allow
+   :ref:`local version identifiers <local-version-identifiers>`. Use a public
+   version identifier before uploading distributions to PyPI.
 
 When you are ready to upload a real package to the Python Package Index you can
 do much the same as you did in this tutorial, but with these important
