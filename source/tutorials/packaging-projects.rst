@@ -5,6 +5,10 @@ This tutorial walks you through how to package a simple Python project. It will
 show you how to add the necessary files and structure to create the package, how
 to build the package, and how to upload it to the Python Package Index (PyPI).
 
+The example is an importable Python package. To turn a Python program into an
+installed command such as ``my-tool``, see the
+:doc:`command-line tools guide </guides/creating-command-line-tools>`.
+
 .. tip::
 
    If you have trouble running the commands in this tutorial, please copy the command
