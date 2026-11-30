@@ -15,7 +15,7 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
-    if: github.repository_owner == 'pypa'
+    if: github.event.repository.fork == false
 
     permissions:
       contents: write # to push to I18N_BRANCH

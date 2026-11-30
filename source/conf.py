@@ -76,8 +76,8 @@ html_title = "Python Packaging User Guide"
 html_theme = "furo"
 
 html_theme_options = {
-    "source_edit_link": "https://github.com/pypa/packaging.python.org/edit/main/source/{filename}",
-    "source_view_link": "https://github.com/pypa/packaging.python.org/blob/main/source/{filename}?plain=true",
+    "source_edit_link": "https://github.com/python/packaging.python.org/edit/main/source/{filename}",
+    "source_view_link": "https://github.com/python/packaging.python.org/blob/main/source/{filename}?plain=true",
 }
 
 html_favicon = "assets/py.png"
@@ -151,10 +151,10 @@ linkcheck_ignore = [
     r"https://pypi\.org/manage/.*",
     r"https://test\.pypi\.org/manage/.*",
     # Temporarily ignored. Ref:
-    # https://github.com/pypa/packaging.python.org/pull/1308#issuecomment-1775347690
+    # https://github.com/python/packaging.python.org/pull/1308#issuecomment-1775347690
     r"https://www\.breezy-vcs\.org/.*",
     # Ignore while StackOverflow is blocking GitHub CI. Ref:
-    # https://github.com/pypa/packaging.python.org/pull/1474
+    # https://github.com/python/packaging.python.org/pull/1474
     r"https://stackoverflow\.com/.*",
     # Cloudflare challenge blocks automated link checking.
     r"https://clickpy\.clickhouse\.com/$",
@@ -169,7 +169,7 @@ linkcheck_ignore = [
     r"https://docutils\.sourceforge\.io/.*",
     r"https://hosted\.weblate\.org/.*",
     # Temporarily ignored due to expired TLS cert.
-    # Ref: https://github.com/pypa/packaging.python.org/issues/1998
+    # Ref: https://github.com/python/packaging.python.org/issues/1998
     r"https://blog\.ganssle\.io/.*",
     # Temporarily ignored due to expired TLS cert.
     r"https://kivy.org/.*",
@@ -184,7 +184,7 @@ linkcheck_anchors_ignore_for_url = [
     r"https://github\.com/",
     r"https://docs\.github\.com/",
     # While PyPI has its botscraping defenses active, Sphinx can't resolve the anchors
-    # https://github.com/pypa/packaging.python.org/issues/1744
+    # https://github.com/python/packaging.python.org/issues/1744
     r"https://pypi\.org/",
 ]
 # Authenticate requests to github.com (when a token is available) to avoid
@@ -199,7 +199,7 @@ if _gh_token := os.getenv("GITHUB_TOKEN"):
 # https://www.sphinx-doc.org/en/master/usage/extensions/extlinks.html#configuration
 
 github_url = "https://github.com"
-github_repo_org = "pypa"
+github_repo_org = "python"
 github_repo_name = "packaging.python.org"
 github_repo_slug = f"{github_repo_org}/{github_repo_name}"
 
