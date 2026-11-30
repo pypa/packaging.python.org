@@ -107,19 +107,25 @@ Declaring project metadata: the ``[project]`` table
 
 The ``[project]`` table specifies the project's :ref:`core metadata <core-metadata>`.
 
-There are two kinds of metadata: *static* and *dynamic*. Static
-metadata is specified in the ``pyproject.toml`` file directly and
-cannot be specified or changed by a tool (this includes data
-*referred* to by the metadata, e.g. the contents of files referenced
-by the metadata). Dynamic metadata is listed via the ``dynamic`` key
-(defined later in this specification) and represents metadata that a
-tool will later provide.
+There are two kinds of metadata: *static* and *dynamic*.
 
-A key whose value is a list or a table of arbitrary entries MAY be
-specified statically *and* listed in ``dynamic`` at the same time. In
-that case the entries given statically are fixed and a build back-end
-MAY only *append* further entries to them; the back-end MUST NOT
-remove, reorder, or modify any statically-specified entries. See the
+Static metadata is specified in the ``pyproject.toml`` file directly and MUST
+NOT be changed by tools. Source distributions and wheels built for this project
+MUST have semantically equivalent values in
+:ref:`PKG-INFO <source-distribution-file-format>` (source distribution
+metadata) and :ref:`METADATA <the-dist-info-directory>` (wheel metadata). For
+example, ``Foo`` and ``foo`` as distribution name as well as ``>=2,<3`` and
+``<3,>=2`` as version specifiers are semantically equivalent. This mandate
+includes data *referred* to by the metadata, e.g. the contents of files
+referenced by the metadata MUST NOT be changed.
+
+Dynamic metadata is listed via the ``dynamic`` key (defined later in this
+specification) and represents metadata that a tool will later provide. A key
+whose value is a list or a table of arbitrary entries MAY be specified
+statically *and* listed in ``dynamic`` at the same time. In that case the
+entries given statically are fixed and a build back-end MAY only *append*
+further entries to them; the back-end MUST NOT remove, reorder, or modify any
+statically-specified entries. See the
 :ref:`dynamic <pyproject-toml-dynamic>` key for details.
 
 The lack of a ``[project]`` table implicitly means the :term:`build backend <Build Backend>`

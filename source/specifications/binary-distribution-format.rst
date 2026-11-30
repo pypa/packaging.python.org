@@ -228,6 +228,8 @@ The layout offers a superset of the functionality provided by the existing
 wininst and egg binary formats.
 
 
+.. _the-dist-info-directory:
+
 The .dist-info directory
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
