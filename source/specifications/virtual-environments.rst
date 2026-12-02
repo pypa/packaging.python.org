@@ -33,8 +33,6 @@ step is optional and hence the changes it makes can't be reliably used to
 detect whether a Python program is running in a virtual environment or not).
 
 
-.. _pyvenv-cfg-spec:
-
 ``pyvenv.cfg``
 ==============
 
