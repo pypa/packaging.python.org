@@ -52,7 +52,6 @@ Use ``pip`` to install Pipenv:
     packages. If ``pipenv`` isn't available in your shell after installation,
     you'll need to add the :py:data:`user base <python:site.USER_BASE>`'s
     binary directory to your ``PATH``.
-    See :ref:`Installing to the User Site` for more information.
 
 .. _npm: https://www.npmjs.com/
 .. _bundler: https://bundler.io/
@@ -143,7 +142,7 @@ Congratulations, you now know how to effectively manage dependencies and
 development environments on a collaborative Python project! ✨ 🍰 ✨
 
 If you're interested in creating and distributing your own Python packages, see
-the :ref:`tutorial on packaging and distributing packages <distributing-packages>`.
+the :doc:`packaging tutorial <packaging-projects>`.
 
 Note that when your application includes definitions of Python source packages,
 they (and their dependencies) can be added to your ``pipenv`` environment with
