@@ -128,9 +128,10 @@ Whitespace
 Non line-breaking whitespace is mostly optional with no semantic meaning. The
 sole exception is detecting the end of a URL requirement.
 
-When a dependency specifier is written as a quoted string, authors may keep
-optional whitespace for readability, such as around version specifiers and
-version clauses.
+For readability, authors can retain the optional whitespace permitted by the
+grammar, including around version comparison operators and between version
+clauses.
+
 
 .. _dependency-specifiers-names:
 
