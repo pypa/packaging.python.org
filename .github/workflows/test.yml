@@ -22,7 +22,7 @@ permissions: {}
 jobs:
   build:
     name: ${{ matrix.noxenv }}
-    if: ${{ github.repository_owner == 'pypa' || github.event_name != 'schedule' }}
+    if: ${{ github.event.repository.fork == false || github.event_name != 'schedule' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     continue-on-error: >-
@@ -41,6 +41,7 @@ jobs:
         noxenv:
         - build
         - tests
+        - sphinx_lint
         continue-on-error:
         - false
         include:

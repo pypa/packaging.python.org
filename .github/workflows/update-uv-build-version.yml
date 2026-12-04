@@ -10,7 +10,7 @@ on:
 jobs:
   update-uv-build-version:
     name: Update uv_build version
-    if: github.repository_owner == 'pypa'  # suppress noise in forks
+    if: github.event.repository.fork == false  # suppress noise in forks
     runs-on: ubuntu-latest
     permissions:
       contents: write

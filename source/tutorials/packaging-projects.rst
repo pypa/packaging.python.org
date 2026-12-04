@@ -5,6 +5,10 @@ This tutorial walks you through how to package a simple Python project. It will
 show you how to add the necessary files and structure to create the package, how
 to build the package, and how to upload it to the Python Package Index (PyPI).
 
+The example is an importable Python package. To turn a Python program into an
+installed command such as ``my-tool``, see the
+:doc:`command-line tools guide </guides/creating-command-line-tools>`.
+
 .. tip::
 
    If you have trouble running the commands in this tutorial, please copy the command
@@ -14,6 +18,10 @@ to build the package, and how to upload it to the Python Package Index (PyPI).
 .. _open an issue: https://github.com/pypa/packaging-problems/issues/new?template=packaging_tutorial.yml&title=Trouble+with+the+packaging+tutorial&guide=https://packaging.python.org/tutorials/packaging-projects
 
 .. _packaging-problems: https://github.com/pypa/packaging-problems
+
+If you see the ``>>>`` prompt, you're in Python's interactive interpreter.
+Open a terminal to run the commands in the platform tabs below. See
+:ref:`installing_requirements` for help running Python from the command line.
 
 Some of the commands require a newer version of :ref:`pip`, so start by making
 sure you have the latest version installed:
@@ -51,8 +59,11 @@ Create the following file structure locally:
             ├── __init__.py
             └── example.py
 
-The directory containing the Python files should match the project name. This
-simplifies the configuration and is more obvious to users who install the package.
+The directory containing the Python files should match the project name, with
+any hyphens replaced by underscores. This simplifies the configuration and is
+more obvious to users who install the package. See
+:doc:`/discussions/distribution-package-vs-import-package` for an explanation
+of the different naming rules.
 
 Creating the file :file:`__init__.py` is recommended because the existence of an
 :file:`__init__.py` file allows users to import the directory as a regular package,
@@ -504,6 +515,10 @@ like this tutorial.
    For projects published through a supported CI/CD platform, we recommend
    :ref:`Trusted Publishing <trusted-publishing>` instead of storing a long-lived
    API token. The linked guide shows how to set this up with GitHub Actions.
+
+.. note:: PyPI does not allow
+   :ref:`local version identifiers <local-version-identifiers>`. Use a public
+   version identifier before uploading distributions to PyPI.
 
 When you are ready to upload a real package to the Python Package Index you can
 do much the same as you did in this tutorial, but with these important

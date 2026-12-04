@@ -18,14 +18,20 @@ Most of the work on the |PyPUG| takes place on the
 `open issues`__ and `pull requests`__. If you're planning to write or edit
 the guide, please read the :ref:`style guide <contributing_style_guide>`.
 
-.. __: https://github.com/pypa/packaging.python.org/
-.. __: https://github.com/pypa/packaging.python.org/issues
-.. __: https://github.com/pypa/packaging.python.org/pulls
+.. __: https://github.com/python/packaging.python.org
+.. __: https://github.com/python/packaging.python.org/issues
+.. __: https://github.com/python/packaging.python.org/pulls
 
 By contributing to the |PyPUG|, you're expected to follow the PSF's
 `Code of Conduct`__.
 
-.. __: https://github.com/pypa/.github/blob/main/CODE_OF_CONDUCT.md
+.. __: https://policies.python.org/python.org/code-of-conduct/
+
+
+You are responsible for all code and documentation you submit, including
+AI-generated content. Review it yourself and respond to review comments in your
+own words. If you use AI coding tools, please read our
+`AI policy <https://github.com/pypa/packaging.python.org/blob/main/AI_POLICY.md>`_.
 
 
 Documentation types
@@ -86,7 +92,7 @@ please open an issue on `GitHub`_.
 
 .. _Weblate: https://weblate.org/
 .. _packaging.python.org: https://hosted.weblate.org/projects/pypa/packaging-python-org/
-.. _GitHub: https://github.com/pypa/packaging.python.org/issues
+.. _GitHub: https://github.com/python/packaging.python.org/issues
 .. _reStructuredText syntax: https://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html
 
 Adding a language

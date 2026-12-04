@@ -164,7 +164,8 @@ syntax you can use to constrain versions.
 
 You may want to make some of your dependencies optional, if they are
 only needed for a specific feature of your package. In that case, put
-them in ``optional-dependencies``.
+them in ``optional-dependencies``. Your package should remain usable without
+these optional dependencies installed.
 
 .. code-block:: toml
 
@@ -239,6 +240,12 @@ In this example, after installing your project, a ``spam-cli`` command
 will be available. Executing this command will do the equivalent of
 ``import sys; from spam import main_cli; sys.exit(main_cli())``.
 
+If your callable is in a submodule, use an
+:ref:`object reference <entry-points>` such as ``spam.cli:main``. The part
+before the colon names the module to import; the part after it identifies
+a callable object through attribute lookup in that module. The callable
+is invoked with no arguments.
+
 On Windows, scripts packaged this way need a terminal, so if you launch
 them from within a graphical application, they will make a terminal pop
 up. To prevent this from happening, use the ``[project.gui-scripts]``
@@ -286,7 +293,7 @@ an email address.
 ---------------
 
 This should be a one-line description of your project, to show as the "headline"
-of your project page on PyPI (`example <pypi-pip_>`_), and other places such as
+of your project page on PyPI (:pypi:`example <pip>`), and other places such as
 lists of search results (`example <pypi-search-pip_>`_).
 
 .. code-block:: toml
@@ -327,22 +334,25 @@ You can also specify the format explicitly, like this:
 ``license`` and ``license-files``
 ---------------------------------
 
-As per :pep:`639`, licenses should be declared with two fields:
+The :ref:`Core Metadata specification <core-metadata-license-expression>` defines
+two fields for modern license metadata. They serve different purposes and can be
+used independently:
 
-- ``license`` is an :term:`SPDX license expression <License Expression>`
+- ``license`` declares an :term:`SPDX license expression <License Expression>`
   consisting of one or more :term:`license identifiers <License Identifier>`.
-- ``license-files`` is a list of license file glob patterns.
+- ``license-files`` specifies glob patterns matching license files and other
+  legal notices to include in distribution archives.
 
 A previous PEP had specified ``license`` to be a table with a ``file`` or a
 ``text`` key, this format is now deprecated. Most :term:`build backends<build
 backend>` now support the new format as shown in the following table.
 
-.. list-table:: build backend versions that introduced :pep:`639` support
+.. list-table:: build backend versions supporting the standardized license fields
    :header-rows: 1
 
    * - hatchling
      - setuptools
-     - flit-core [#flit-core-pep639]_
+     - flit-core
      - pdm-backend
      - poetry-core
      - uv-build
@@ -352,6 +362,9 @@ backend>` now support the new format as shown in the following table.
      - 2.4.0
      - 2.2.0
      - 0.7.19
+
+The table lists minimum backend versions for these fields; prefer a current
+supported backend release when possible.
 
 
 .. _license:
@@ -612,13 +625,9 @@ A full example
    like ``requires-python = "<= 3.10"`` here. `This blog post <requires-python-blog-post_>`_
    contains some information regarding possible problems.
 
-.. [#flit-core-pep639] flit-core `does not yet <flit-issue-735_>`_ support WITH in SPDX license expressions.
-
-.. _flit-issue-735: https://github.com/pypa/flit/issues/735
 .. _gfm: https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax
 .. _setuptools: https://setuptools.pypa.io
 .. _poetry: https://python-poetry.org
-.. _pypi-pip: https://pypi.org/project/pip
 .. _pypi-search-pip: https://pypi.org/search/?q=pip
 .. _classifier-list: https://pypi.org/classifiers
 .. _requires-python-blog-post: https://iscinumpy.dev/post/bound-version-constraints/#pinning-the-python-version-is-special

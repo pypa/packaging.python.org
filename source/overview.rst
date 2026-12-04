@@ -45,7 +45,7 @@ Packaging Python libraries and tools
 You may have heard about PyPI, ``setup.py``, and ``wheel``
 files. These are just a few of the tools Python's ecosystem provides
 for distributing Python code to developers, which you can read about in
-:doc:`guides/distributing-packages-using-setuptools`.
+:doc:`tutorials/packaging-projects`.
 
 The following approaches to packaging are meant for libraries and
 tools used by technical audience in a development setting. If you're
@@ -96,16 +96,15 @@ go to the :ref:`source-distribution-format` specification to learn more.
 
 If you rely on any non-Python code, or non-Python packages (such as
 `libxml2 <https://en.wikipedia.org/wiki/Libxml2>`_ in the case of
-`lxml <https://pypi.org/project/lxml/>`_, or BLAS libraries in the
-case of `numpy <https://pypi.org/project/numpy>`_), you will need to
+:pypi:`lxml`, or BLAS libraries in the
+case of :pypi:`numpy`), you will need to
 use the format detailed in the next section, which also has many
 advantages for pure-Python libraries.
 
 .. note:: Python and PyPI support multiple distributions providing
    different implementations of the same package. For instance the
-   unmaintained-but-seminal `PIL distribution
-   <https://pypi.org/project/PIL/>`_ provides the PIL package, and so
-   does `Pillow <https://pypi.org/project/Pillow/>`_, an
+   unmaintained-but-seminal :pypi:`PIL distribution <PIL>` provides the PIL package, and so
+   does :pypi:`Pillow`, an
    actively-maintained fork of PIL!
 
    This Python packaging superpower makes it possible for Pillow to be
@@ -311,7 +310,7 @@ A selection of Python freezers:
 * `py2exe <http://www.py2exe.org/>`_ - Windows only
 * `py2app <https://py2app.readthedocs.io/en/latest/>`_ - Mac only
 * `osnap <https://github.com/jamesabel/osnap>`_ - Windows and Mac
-* `pynsist <https://pypi.org/project/pynsist/>`_ - Windows only
+* :pypi:`pynsist` - Windows only
 
 Most of the above imply single-user deployments. For multi-component
 server applications, see :gh:`Chef Omnibus
@@ -498,7 +497,7 @@ balanced, flexible languages available.
    easy may not be for users.
 
    Among other useful points. Read more here:
-   https://jupyterlab.readthedocs.io/en/latest/developer/documentation.html
+   https://jupyterlab.readthedocs.io/en/latest/developer/contributing.html#writing-documentation
 
    At its initial publication in 2018, this document was largely based
    on "The Many Layers of Packaging" essay, here:
