@@ -114,8 +114,8 @@ For the project to be recognised as a command-line tool, additionally a ``consol
 
 .. code-block:: toml
 
-	[project.scripts]
-	greet = "greetings.cli:main"
+        [project.scripts]
+        greet = "greetings.cli:main"
 
 Now, the project's source tree is ready to be transformed into a :term:`distribution package <Distribution Package>`,
 which makes it installable.
@@ -136,14 +136,14 @@ Let's test it:
 
 .. code-block:: console
 
-	$ greet
-	Greetings, friend!
-	$ greet --doctor Brennan
-	Greetings, Dr. Brennan!
-	$ greet --title Ms. Parks
-	Greetings, Ms. Parks!
-	$ greet --title Mr.
-	Greetings, Mr. mr!
+    $ greet
+    Greetings, friend!
+    $ greet --doctor Brennan
+    Greetings, Dr. Brennan!
+    $ greet --title Ms. Parks
+    Greetings, Ms. Parks!
+    $ greet --title Mr.
+    Greetings, Mr. mr!
 
 Since this example uses ``typer``, you could now also get an overview of the program's usage by calling it with
 the ``--help`` option, or configure completions via the ``--install-completion`` option.
@@ -153,7 +153,7 @@ To just run the program without installing it permanently, use ``pipx run``, whi
 
 .. code-block:: console
 
-	$ pipx run --spec . greet --doctor
+    $ pipx run --spec . greet --doctor
 
 This syntax is a bit impractical, however; as the name of the entry point we defined above does not match the package name,
 we need to state explicitly which executable script to run (even though there is only one in existence).
