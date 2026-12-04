@@ -16,7 +16,7 @@ def translation(session):
     """
     Build the gettext .pot files.
     """
-    session.install("-r", "requirements.txt")
+    session.install("--group", "docs")
     target_dir = "locales"
     session.run(
         "sphinx-build",
@@ -34,7 +34,7 @@ def build(session, autobuild=False):
     """
     Make the website.
     """
-    session.install("-r", "requirements.txt")
+    session.install("--group", "docs")
 
     if autobuild:
         command = "sphinx-autobuild"
@@ -78,7 +78,7 @@ def linkcheck(session):
     """
     Check for broken links.
     """
-    session.install("-r", "requirements.txt")
+    session.install("--group", "docs")
     if base := os.getenv("LINKCHECK_BASE_REF"):
         session.run(
             "python",
@@ -108,7 +108,7 @@ def linkcheck(session):
 @nox.session()
 def tests(session):
     """Test the linkcheck CI helpers and their Sphinx integration."""
-    session.install("-r", "requirements.txt", "pytest>=8,<10")
+    session.install("--group", "test")
     session.run("python", "-m", "pytest", "tests", *session.posargs)
 
 
@@ -132,6 +132,6 @@ def sphinx_lint(session):
     Check for reST format issues in source rst files,
     accepting another path as positional argument.
     """
-    session.install("sphinx-lint==1.0.2")
+    session.install("--group", "lint")
     target = session.posargs or ["source"]
     session.run("sphinx-lint", *target)
