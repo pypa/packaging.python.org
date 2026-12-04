@@ -19,6 +19,10 @@ installed command such as ``my-tool``, see the
 
 .. _packaging-problems: https://github.com/pypa/packaging-problems
 
+If you see the ``>>>`` prompt, you're in Python's interactive interpreter.
+Open a terminal to run the commands in the platform tabs below. See
+:ref:`installing_requirements` for help running Python from the command line.
+
 Some of the commands require a newer version of :ref:`pip`, so start by making
 sure you have the latest version installed:
 
