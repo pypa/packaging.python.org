@@ -18,14 +18,20 @@ Most of the work on the |PyPUG| takes place on the
 `open issues`__ and `pull requests`__. If you're planning to write or edit
 the guide, please read the :ref:`style guide <contributing_style_guide>`.
 
-.. __: https://github.com/pypa/packaging.python.org/
-.. __: https://github.com/pypa/packaging.python.org/issues
-.. __: https://github.com/pypa/packaging.python.org/pulls
+.. __: https://github.com/python/packaging.python.org
+.. __: https://github.com/python/packaging.python.org/issues
+.. __: https://github.com/python/packaging.python.org/pulls
 
 By contributing to the |PyPUG|, you're expected to follow the PSF's
 `Code of Conduct`__.
 
-.. __: https://github.com/pypa/.github/blob/main/CODE_OF_CONDUCT.md
+.. __: https://policies.python.org/python.org/code-of-conduct/
+
+
+You are responsible for all code and documentation you submit, including
+AI-generated content. Review it yourself and respond to review comments in your
+own words. If you use AI coding tools, please read our
+`AI policy <https://github.com/pypa/packaging.python.org/blob/main/AI_POLICY.md>`_.
 
 
 Documentation types
@@ -33,7 +39,7 @@ Documentation types
 
 This project consists of four distinct documentation types with specific
 purposes. The project aspires to follow the `Diátaxis process`_
-for creating quality documentation. When proposing new additions to the project please pick the
+for creating quality documentation. When proposing new additions to the project, please pick the
 appropriate documentation type.
 
 .. _Diátaxis process: https://diataxis.fr/
@@ -86,7 +92,7 @@ please open an issue on `GitHub`_.
 
 .. _Weblate: https://weblate.org/
 .. _packaging.python.org: https://hosted.weblate.org/projects/pypa/packaging-python-org/
-.. _GitHub: https://github.com/pypa/packaging.python.org/issues
+.. _GitHub: https://github.com/python/packaging.python.org/issues
 .. _reStructuredText syntax: https://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html
 
 Adding a language
@@ -103,7 +109,7 @@ If you are not familiar with reStructuredText (RST) syntax, please read `this gu
 before translating on Weblate.
 
 **Do not translate the text in reference directly**
-  When translating the text in reference, please do not translate them directly.
+  When translating the text in a reference, please do not translate it directly.
 
   | Wrong: Translate the following text directly:
 
@@ -133,9 +139,9 @@ need:
 
       python -m pip install --user nox
 
-2. Python 3.11. Our build scripts are usually tested with Python 3.11 only.
+2. Python 3.14. Our build scripts are usually tested with Python 3.14 only.
    See the :doc:`Hitchhiker's Guide to Python installation instructions <python-guide:starting/installation>`
-   to install Python 3.11 on your operating system.
+   to install Python 3.14 on your operating system.
 
 To build the guide, run the following shell command in the project's root folder:
 
@@ -145,7 +151,7 @@ To build the guide, run the following shell command in the project's root folder
 
 After the process has completed you can find the HTML output in the
 ``./build/html`` directory. You can open the ``index.html`` file to view the
-guide in web browser, but it's recommended to serve the guide using an HTTP
+guide in a web browser, but it's recommended to serve the guide using an HTTP
 server.
 
 You can build the guide and serve it via an HTTP server using the following
