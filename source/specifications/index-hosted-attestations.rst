@@ -91,7 +91,7 @@ transparency log entries, and **MAY** include additional keys for other
 sources of signed time (such as an :rfc:`3161` Time Stamping Authority or a
 `Roughtime <https://blog.cloudflare.com/roughtime>`__ server).
 
-Attestation objects are versioned, and this specification defined versions 1 and 2.
+Attestation objects are versioned, and this specification defines versions 1 and 2.
 
 Each version is tied to a single cryptographic suite to minimize unnecessary cryptographic
 agility.
