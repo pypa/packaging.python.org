@@ -237,7 +237,6 @@ intersphinx_mapping = {
     "pipenv": ("https://pipenv.pypa.io/en/latest/", None),
     "piwheels": ("https://piwheels.readthedocs.io/en/latest/", None),
     "pybind11": ("https://pybind11.readthedocs.io/en/stable/", None),
-    "pynsist": ("https://pynsist.readthedocs.io/en/latest/", None),
     "pypa": ("https://www.pypa.io/en/latest/", None),
     "python": ("https://docs.python.org/3", None),
     "python-guide": ("https://docs.python-guide.org", None),
