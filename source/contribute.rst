@@ -28,6 +28,12 @@ By contributing to the |PyPUG|, you're expected to follow the PSF's
 .. __: https://policies.python.org/python.org/code-of-conduct/
 
 
+You are responsible for all code and documentation you submit, including
+AI-generated content. Review it yourself and respond to review comments in your
+own words. If you use AI coding tools, please read our
+`AI policy <https://github.com/pypa/packaging.python.org/blob/main/AI_POLICY.md>`_.
+
+
 Documentation types
 ===================
 
